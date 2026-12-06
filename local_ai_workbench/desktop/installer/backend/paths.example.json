@@ -1,0 +1,5 @@
+{
+  "workspace": "改成你的项目路径",
+  "workbench_server": "改成你的 server.py 路径",
+  "panel_server": "改成你的 panel/server.py 路径"
+}

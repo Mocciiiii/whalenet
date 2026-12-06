@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>鲸网 · 本地 AI 部署面板</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand"><span class="mark">🐳</span><div><b>鲸网</b><small>LOCAL AI PANEL</small></div></div>
+    <nav id="nav">
+      <button class="item active" data-view="chat">💬 对话</button>
+      <button class="item" data-view="model">🧩 模型管理</button>
+      <button class="item" data-view="kb">📚 知识库</button>
+      <button class="item" data-view="logs">📝 日志</button>
+    </nav>
+    <div class="side-foot">
+      <div class="env"><span id="dot" class="dot"></span><span id="env-text">检测中…</span></div>
+      <div class="mini" id="env-model">未加载模型</div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="top">
+      <div><span class="crumb">工作台 /</span> <b id="title">对话</b></div>
+      <div class="top-right">
+        <span class="pill" id="mode-pill">instruct</span>
+        <button class="icon" id="theme" title="深浅色">☀</button>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- 对话 -->
+      <section class="view active" id="view-chat">
+        <div class="page-head"><div><h1>对话</h1><p>本地推理 · 可检索知识库片段</p></div><div style="display:flex;gap:10px;align-items:center"><span class="pill" id="chat-mode">未加载模型</span><button class="btn" id="chat-clear" type="button">清空会话</button></div></div>
+        <div class="mode-note" id="mode-note">当前未加载模型。到「模型管理」选择模式并加载。</div>
+        <div class="chat-layout">
+          <div class="card chat-card">
+            <div class="msgs" id="msgs"><div class="empty">加载模型后开始对话。所有推理都在本机完成。</div></div>
+            <div class="composer">
+              <label class="check"><input type="checkbox" id="use-rag" checked /> 使用知识库检索</label>
+              <div class="row">
+                <textarea id="input" rows="2" placeholder="输入问题，Enter 发送，Shift+Enter 换行"></textarea>
+                <button class="btn primary" id="send">发送</button>
+              </div>
+            </div>
+          </div>
+          <div class="card side-card">
+            <div class="card-head"><b>检索到的参考片段</b><span class="tag" id="rag-count">0</span></div>
+            <div class="chunks" id="chunks"><div class="mini">对话后显示。</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模型 -->
+      <section class="view" id="view-model">
+        <div class="page-head"><div><h1>模型管理</h1><p>加载 / 切换 GGUF 模型，调整推理参数</p></div><button class="btn" id="refresh-models">刷新列表</button></div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><b>本机 GGUF 模型</b></div>
+            <div id="model-list" class="list"><div class="mini">扫描中…</div></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><b>加载参数</b></div>
+            <div class="form">
+              <label class="field">运行模式
+                <select id="mode">
+                  <option value="instruct">模式B · Instruct 对话（官方对话模板，模型原生对齐）</option>
+                  <option value="base">模式A · Base 基座续写（纯续写，无对话模板）</option>
+                </select>
+              </label>
+              <p class="mini" id="mode-desc">模式B：加载 Instruct 模型，走 /v1/chat/completions，由 llama.cpp 套用模型官方对话模板，不改动对齐逻辑。</p>
+              <label class="field">视觉投影 mmproj（可选）<input id="mmproj" placeholder="识图模型可填路径" /></label>
+              <label class="field">上下文长度 <span id="ctx-val">4096</span><input type="range" id="ctx" min="512" max="32768" step="512" value="4096" /></label>
+              <label class="field">温度 <span id="temp-val">0.2</span><input type="range" id="temp" min="0" max="1.5" step="0.05" value="0.2" /></label>
+              <label class="field">top_p <span id="topp-val">0.9</span><input type="range" id="topp" min="0.1" max="1" step="0.05" value="0.9" /></label>
+              <label class="field">重复惩罚（Base 模式防循环）<span id="rep-val">1.15</span><input type="range" id="rep" min="1" max="1.6" step="0.05" value="1.15" /></label>
+              <label class="field">最大生成长度 <input type="number" id="maxtok" value="512" min="32" max="8192" /></label>
+              <label class="field">线程数 <input type="number" id="threads" value="8" min="1" max="32" /></label>
+              <label class="field">推理引擎
+                <select id="engine">
+                  <option value="cpu">CPU 版（兼容所有机器）</option>
+                  <option value="vulkan">Vulkan 版（用核显/独显加速）</option>
+                </select>
+              </label>
+              <label class="field">GPU 卸载层数 <span id="ngl-val">0</span><input type="range" id="ngl" min="0" max="80" step="1" value="0" /></label>
+              <p class="mini" id="engine-note">卸载层数 0 = 纯 CPU；填 20~40 可让 Radeon 780M 核显参与计算，显存共享内存，别设太高。</p>
+              <div class="actions"><button class="btn primary" id="load">加载模型</button><button class="btn" id="unload">卸载</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 知识库 -->
+      <section class="view" id="view-kb">
+        <div class="page-head"><div><h1>知识库</h1><p>离线向量库 Chroma · 文档与向量全部保存在本地磁盘</p></div><button class="btn" id="rebuild">重建索引</button></div>
+        <div class="grid2">
+          <div class="card">
+            <div class="card-head"><b>上传文档</b></div>
+            <div class="form">
+              <input type="file" id="file" accept=".txt,.md" />
+              <p class="mini">支持 .txt / .md。文件只写到 documents/ 目录，不上传。</p>
+              <button class="btn primary" id="upload">保存并索引</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><b>已有文档</b><span class="tag" id="kb-count">0</span></div>
+            <div id="doc-list" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 日志 -->
+      <section class="view" id="view-logs">
+        <div class="page-head"><div><h1>运行日志</h1><p>仅保存在 logs/panel.log，无外发</p></div><button class="btn" id="refresh-logs">刷新</button></div>
+        <pre id="logs" class="logs"></pre>
+      </section>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

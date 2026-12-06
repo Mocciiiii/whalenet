@@ -1,0 +1,7 @@
+{
+  "prefer": "auto",
+  "gpu_layers": 40,
+  "threads": 4,
+  "ctx": 2048,
+  "_说明": "prefer: auto=自动择优 / gpu=强制核显独显 / cpu=强制CPU / npu=请求NPU(不支持则回退CPU)。gpu_layers: 卸载到GPU的层数，0=不用GPU。改完重启脚本生效。"
+}

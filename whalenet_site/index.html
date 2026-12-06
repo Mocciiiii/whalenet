@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>鲸网 WhaleNet · 本地 AI 工作台</title>
+<meta name="description" content="鲸网是一套完全在本机运行的 AI 工作台，支持文本对话、图片识图、AI 生图。开源模型，原生安全对齐，无 API 费用。" />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="鲸网" />
+      <span>鲸网<small>WHALENET · LOCAL AI</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#product">产品</a>
+      <a href="#capabilities">能力</a>
+      <a href="#models">模型</a>
+      <a href="#privacy">隐私</a>
+      <a href="docs.html">文档</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" title="切换深浅色">☀</button>
+      <a class="btn primary small" href="download.html">下载桌面版</a>
+      <button class="icon-btn" id="nav-toggle" title="菜单">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="product">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">LOCAL AI WORKBENCH</div>
+        <h1>把 AI 装回<br /><span>自己的电脑</span></h1>
+        <p class="lead">鲸网是一套完全在本机运行的多能力 AI 工作台。对话、识图、生图都在一个窗口里完成；不调用外网 API，不按 token 付费，数据不离开你的电脑。</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="download.html">下载 Windows 桌面版 <span>→</span></a>
+          <a class="btn ghost" href="#capabilities">看看能做什么</a>
+        </div>
+        <div class="trust">
+          <span><b>100%</b> 本地推理</span>
+          <span><b>Apache-2.0</b> 开源模型</span>
+          <span><b>¥0</b> API 费用</span>
+          <span><b>保留</b> 原生安全对齐</span>
+        </div>
+      </div>
+      <div class="mockup" aria-label="鲸网工作台界面预览">
+        <div class="mockup-inner">
+          <aside class="mock-side">
+            <div class="mock-logo"><img src="assets/logo.svg" alt="" /> 鲸网</div>
+            <div class="mock-nav"><span class="on">💬 对话</span><span>🖼 识图</span><span>✨ 生图</span><span>🕘 历史</span><span>⚙ 设置</span></div>
+          </aside>
+          <div class="mock-main">
+            <div class="mock-top"><span>工作台 / 对话</span><span>● 本地模型已就绪</span></div>
+            <div class="mock-chat">
+              <div class="mock-msg user">帮我看看这张图里有什么</div>
+              <div class="mock-msg ai">我看到一张植物照片：深绿背景中有一株多肉，中心亮度最高，整体对比强烈。需要我继续描述细节吗？</div>
+              <div class="mock-msg user">再生成一张 similar 风格的插画</div>
+              <div class="mock-msg ai">已调用本地 CPU 生图模型，512×512 / 3 步，图片已保存到结果区。↓</div>
+              <div class="mock-input"><span>输入消息… Enter 发送，Shift+Enter 换行</span><i class="mock-send"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container logos">
+    <span>Qwen3</span><span>Qwen3-VL</span><span>MiniCPM-V</span><span>Z-Image-Turbo</span><span>stable-diffusion.cpp</span><span>ComfyUI</span>
+  </div>
+
+  <section class="section alt" id="capabilities">
+    <div class="container">
+      <div class="eyebrow">ONE WINDOW, THREE CAPABILITIES</div>
+      <h2>一个工作台，三种创作能力</h2>
+      <p class="muted" style="margin-top:14px;max-width:640px">不用在多个软件之间来回切。鲸网把对话、识图、生图放进同一条工作流，前后文连贯，图片和文字可以在同一个会话里持续聊下去。</p>
+      <div class="grid-3" style="margin-top:36px">
+        <article class="card">
+          <div class="icon-tile">💬</div>
+          <h3>文本对话</h3>
+          <p>默认 Qwen3-1.7B 轻量模型，秒级响应；可切换 Qwen3-4B 获得更强推理。多轮上下文、快捷指令、历史会话继续。</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile">🖼</div>
+          <h3>识图理解</h3>
+          <p>默认 Qwen3-VL-4B，能看清多个主体、分层描述、识别画面文字；可拖图进对话窗口，图文同会话持续追问。</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile">✨</div>
+          <h3>AI 生图</h3>
+          <p>CPU 轻量生图用 sd.cpp + Z-Image-Turbo，普通电脑也能出图；有显卡时可切换到 ComfyUI 工作流。</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile">🎨</div>
+          <h3>三套视觉方案</h3>
+          <p>专业工具风、创意工作室风、极简未来风。每套都支持深浅色切换，圆角、阴影、字体层级统一。</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile">🕘</div>
+          <h3>历史与收藏</h3>
+          <p>所有会话和生成记录保存在本地 history.json。支持搜索、继续对话、收藏、删除。</p>
+        </article>
+        <article class="card">
+          <div class="icon-tile">🔒</div>
+          <h3>隐私优先</h3>
+          <p>服务只绑定 127.0.0.1。全部请求在本机闭环，不上传图片、不调用云端大模型、不收集数据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="eyebrow">HOW IT WORKS</div>
+      <h2>三步开始本地创作</h2>
+      <div class="steps" style="margin-top:38px">
+        <div class="step"><h3>下载安装</h3><p>获取 Windows 桌面版，双击快捷方式即可启动。模型与运行时已打包，无需配置 Python 或显卡环境。</p></div>
+        <div class="step"><h3>打开就用</h3><p>应用自动拉起本地服务。第一次加载模型需要几十秒，之后直接在输入框里提问、拖图、写提示词。</p></div>
+        <div class="step"><h3>持续创作</h3><p>图片和文字在同一个会话中保留上下文；生成结果可下载、收藏、重新生成，所有数据只在本机。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="models">
+    <div class="container">
+      <div class="eyebrow">OPEN MODELS, CLEAR LICENSES</div>
+      <h2>模型与许可，一目了然</h2>
+      <p class="muted" style="margin-top:14px">全部使用官方或官方量化权重，保留原生安全对齐。没有 abliterated / uncensored / 去审查模型。</p>
+      <div class="table-wrap" style="margin-top:30px">
+        <table>
+          <thead><tr><th>用途</th><th>模型</th><th>量化 / 大小</th><th>许可</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>文本对话</td><td><b>Qwen3-1.7B</b></td><td>Q8_0 · 1.8 GB</td><td>Apache-2.0</td><td>默认，加载快</td></tr>
+            <tr><td>文本对话</td><td><b>Qwen3-4B</b></td><td>Q4_K_M · 2.5 GB</td><td>Apache-2.0</td><td>可选，回答更强</td></tr>
+            <tr><td>识图</td><td><b>Qwen3-VL-4B</b></td><td>Q4_K_M + mmproj Q8</td><td>Apache-2.0</td><td>默认，细节描述更好</td></tr>
+            <tr><td>识图</td><td><b>MiniCPM-V 4.6</b></td><td>Q4_K_M · 1.6 GB</td><td>Apache-2.0</td><td>可选，速度更快</td></tr>
+            <tr><td>CPU 生图</td><td><b>Z-Image-Turbo</b></td><td>Q4_0 · 3.3 GB</td><td>Apache-2.0</td><td>sd.cpp，普通电脑可跑</td></tr>
+            <tr><td>显卡生图</td><td><b>ComfyUI 工作流</b></td><td>按模型配置</td><td>依模型而定</td><td>可选后端</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="container gallery">
+      <div>
+        <div class="eyebrow">PRIVACY BY DESIGN</div>
+        <h2>不是“它说不会上传”，<br />而是架构上就没有出口</h2>
+        <p class="muted" style="margin-top:18px">鲸网的模型服务只监听 <code>127.0.0.1</code>，前端只允许访问本地端口。没有账号系统、没有云端网关、没有遥测。你在窗口里写的每个字、拖进来的每张图，都只在这台电脑上流转。</p>
+        <div class="grid-2" style="margin-top:28px">
+          <div class="card"><h3>无外部 API</h3><p>对话、识图、生图全部本地执行。断网也能继续用。</p></div>
+          <div class="card"><h3>安全对齐保留</h3><p>不提供关闭安全限制的开关，不使用去审查权重。</p></div>
+        </div>
+      </div>
+      <div>
+        <img src="assets/generated-apple.png" alt="本地生成的红苹果图片" />
+        <div class="gallery-note"><span class="tag">CPU 生成</span><span>512×512 · 3 步 · 约 2.5 分钟 · 本机无显卡实测</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <div class="eyebrow">FAQ</div>
+      <h2>常见问题</h2>
+      <div class="faq" style="margin-top:30px">
+        <div class="faq-item"><button class="faq-q"><span>鲸网要花钱吗？</span><span>+</span></button><div class="faq-a hidden">不花钱。模型是 Apache-2.0 开源权重，运行时是本地程序，没有订阅费、没有 API 调用费。只有你自己的电费和磁盘空间。</div></div>
+        <div class="faq-item"><button class="faq-q"><span>没有显卡能用吗？</span><span>+</span></button><div class="faq-a hidden">可以。对话和识图走 CPU，生图默认用 sd.cpp + Z-Image-Turbo Q4_0，512×512 大约几分钟一张。显卡用户可切换到 ComfyUI 后端。</div></div>
+        <div class="faq-item"><button class="faq-q"><span>它能认出图里是谁吗？</span><span>+</span></button><div class="faq-a hidden">离线模型可以描述外貌、人数、场景和文字，但没有联网角色库，不保证认出具体角色名。若你提供本地角色参考图库，可以另接相似图检索。</div></div>
+        <div class="faq-item"><button class="faq-q"><span>可以关闭安全审查吗？</span><span>+</span></button><div class="faq-a hidden">不可以。鲸网保留模型原生安全对齐，不提供绕过安全限制的开关，也不加载 abliterated / uncensored 权重。</div></div>
+      </div>
+      <div style="margin-top:30px"><a class="btn primary" href="download.html">立即下载鲸网 →</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" /><span>鲸网<small>WHALENET · LOCAL AI</small></span></a>
+      <p class="muted" style="margin-top:14px;max-width:360px;font-size:13px">把 AI 装回自己的电脑。<br />本地运行，开源合规，隐私优先。</p>
+    </div>
+    <div class="footer-links">
+      <div><b>产品</b><a href="#capabilities">能力</a><br /><a href="#models">模型</a><br /><a href="download.html">下载</a></div>
+      <div><b>资源</b><a href="docs.html">快速开始</a><br /><a href="docs.html#api">本地 API</a><br /><a href="docs.html#faq">FAQ</a></div>
+      <div><b>原则</b><a href="#privacy">隐私优先</a><br /><a href="#privacy">安全对齐</a><br /><a href="#models">开源许可</a></div>
+    </div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 WhaleNet · 鲸网</span><span>Made for local creators. No cloud required.</span></div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

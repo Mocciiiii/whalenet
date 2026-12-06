@@ -1,0 +1,85 @@
+# ============================================================
+# 鲸网 WhaleNet · GitHub 忽略清单
+# 原则：只传源码/文档/配置模板；不传凭证、运行时、安装包、模型、日志
+# ============================================================
+
+# ---------- 敏感凭证（绝对不能上传）----------
+**/qq_bot.json
+**/persona.json
+**/network.json
+**/engine_config.json
+**/*.secret
+**/*secret*.json
+!**/*secret*.example.json
+
+# ---------- 个人路径配置 ----------
+**/paths.json
+!**/paths.example.json
+
+# ---------- Python 运行时（446MB，用户自行安装）----------
+**/installer/python/
+**/python/Lib/
+**/python/Scripts/
+**/python/*.dll
+**/python/*.exe
+**/python/*.pyd
+**/python/*.zip
+
+# ---------- 推理引擎二进制（194MB，用户从官网下载）----------
+**/bin/
+**/bin-vulkan/
+**/*.dll
+**/*.so
+**/llama-server
+**/llama-server.exe
+
+# ---------- 模型文件（几 GB，用 Git LFS 或网盘分发）----------
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.onnx
+**/models/
+**/videos/
+
+# ---------- 安装包（作为 Release 附件，不进仓库）----------
+*.exe
+*.msi
+*.dmg
+*.deb
+**/dist/
+**/build/
+**/*.blockmap
+
+# ---------- 生成物 / 缓存 ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+node_modules/
+output/
+temp/
+*.log
+qq_bot_stdout.log
+games_state.json
+**/logs/
+
+# ---------- 生图产物 ----------
+*.png
+*.jpg
+*.jpeg
+*.webp
+!**/assets/**
+!**/docs/images/**
+!**/.workbuddy/**/*.png
+
+# ---------- WorkBuddy 内部数据 ----------
+.workbuddy/
+*.genie
+
+# ---------- 编辑器 / 系统 ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

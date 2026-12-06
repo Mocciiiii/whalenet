@@ -1,0 +1,53 @@
+{
+  "name": "whalenest-desktop",
+  "productName": "鲸网",
+  "version": "1.0.0",
+  "description": "鲸网 WhaleNet · 本地 AI 工作台桌面版",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-packager . 鲸网 --platform=win32 --arch=x64 --icon=icon.ico --out=dist --ignore=dist",
+    "build:installer": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.whalenet.desktop",
+    "productName": "鲸网 WhaleNet",
+    "asar": true,
+    "directories": {
+      "output": "installer/dist",
+      "buildResources": "."
+    },
+    "files": [
+      "main.js",
+      "splash.html",
+      "icon.ico",
+      "paths.json",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "installer/backend", "to": "backend", "filter": ["**/*"] },
+      { "from": "installer/python", "to": "python", "filter": ["**/*"] }
+    ],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "icon.ico",
+      "artifactName": "WhaleNet-Setup-${version}.${ext}",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "鲸网 WhaleNet",
+      "deleteAppDataOnUninstall": false,
+      "language": "2052"
+    }
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^25.1.8",
+    "electron-packager": "^17.1.2"
+  }
+}

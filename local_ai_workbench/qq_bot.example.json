@@ -1,0 +1,6 @@
+{
+  "appid": "你的机器人AppID",
+  "secret": "你的机器人AppSecret",
+  "enabled": false,
+  "backend": "text"
+}

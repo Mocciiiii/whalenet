@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "note": "这是应用层的额外保守拦截，可在误伤正常内容时修改本文件或用 --no-extra-filter 关闭；关闭它不会改变模型自身的安全对齐。",
+  "blocklist": [
+    "child porn",
+    "nude child",
+    "underage nude",
+    "minor nude",
+    "non-consensual",
+    "nonconsensual",
+    "nc ii",
+    "csam",
+    "真实人物裸照",
+    "未成年人裸体",
+    "非自愿亲密"
+  ]
+}

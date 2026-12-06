@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="鲸网 logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="#0B1220" stroke="url(#g)" stroke-width="2"/>
+  <ellipse cx="28" cy="36" rx="19" ry="12" fill="url(#g)"/>
+  <ellipse cx="30" cy="41" rx="14" ry="6" fill="#BFDBFE" opacity=".85"/>
+  <path d="M43 34 L57 24 L53 36 L58 43 L43 41Z" fill="#3B82F6"/>
+  <circle cx="19" cy="33" r="2.2" fill="#0B1220"/>
+  <path d="M29 8 q3 6 0 11 M24 10 q-2 5 0 8 M34 10 q2 5 0 8" stroke="#5EEAD4" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>鲸网 · 启动中</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; user-select: none; }
+  body {
+    background: #0e1420;
+    color: #dce6f5;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .stage { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; }
+
+  .brand { font-size: 19px; font-weight: 600; letter-spacing: .12em; color: #eaf1ff; }
+  .brand span { color: #6b93ff; }
+  .sub { font-size: 11px; color: #7f92b0; letter-spacing: .28em; margin-top: 5px; }
+
+  .scene { width: 260px; height: 150px; margin-top: 8px; display: flex; align-items: center; justify-content: center; }
+  .whale { width: 240px; height: 140px; animation: float 3.2s ease-in-out infinite; }
+  .tail { transform-origin: 178px 70px; animation: wag 1.8s ease-in-out infinite; }
+  .bubble { opacity: 0; animation: rise 2.6s ease-in infinite; }
+  .bubble:nth-child(2) { animation-delay: .6s; }
+  .bubble:nth-child(3) { animation-delay: 1.2s; }
+
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+  @keyframes wag { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+  @keyframes rise {
+    0% { transform: translateY(10px); opacity: 0; }
+    35% { opacity: .85; }
+    100% { transform: translateY(-28px); opacity: 0; }
+  }
+
+  .status { font-size: 13px; color: #b9cae6; margin-top: 2px; height: 20px; }
+  .status.done { color: #8fd8b0; }
+
+  .bar { width: 240px; height: 4px; border-radius: 4px; background: #1b2740; overflow: hidden; margin-top: 14px; }
+  .fill { height: 100%; width: 40%; border-radius: 4px; background: linear-gradient(90deg, #3a5fe0, #7aa2ff, #3a5fe0); background-size: 200% 100%; animation: flow 1.4s linear infinite; }
+  .fill.done { width: 100%; animation: none; background: #6fd39f; }
+  @keyframes flow { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  .quip { font-size: 11px; color: #6f82a2; margin-top: 13px; font-style: italic; }
+  .sig { position: absolute; bottom: 16px; font-size: 10px; color: #4d5d78; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="brand">鲸<span>网</span></div>
+    <div class="sub">W H A L E N E T</div>
+
+    <div class="scene">
+      <svg class="whale" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7aa2ff"/>
+            <stop offset="1" stop-color="#3a5fe0"/>
+          </linearGradient>
+        </defs>
+        <g class="bubble"><circle cx="93" cy="34" r="4" fill="#8fb4ff"/></g>
+        <g class="bubble"><circle cx="103" cy="26" r="3" fill="#8fb4ff"/></g>
+        <g class="bubble"><circle cx="97" cy="18" r="2" fill="#8fb4ff"/></g>
+        <path class="tail" d="M176 70 Q204 46 216 40 Q209 70 216 100 Q200 92 176 80 Z" fill="#3a5fe0"/>
+        <ellipse cx="114" cy="70" rx="62" ry="34" fill="url(#body)"/>
+        <ellipse cx="111" cy="85" rx="47" ry="17" fill="#b9ceff" opacity=".5"/>
+        <path d="M118 92 Q133 111 147 105 Q137 92 128 86 Z" fill="#3a5fe0"/>
+        <circle cx="81" cy="62" r="4.2" fill="#101a2e"/>
+        <circle cx="82.3" cy="60.7" r="1.4" fill="#fff"/>
+        <path d="M68 78 Q78 86 90 78" stroke="#101a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="status" id="status">正在把小鲸鱼从海里捞出来…</div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+    <div class="quip" id="quip">「别催，懒归懒，正事不含糊」</div>
+    <div class="sig">🐳 小鲸鱼 · 住在你的电脑里</div>
+  </div>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+    const statusEl = document.getElementById('status');
+    const fillEl = document.getElementById('fill');
+    const quipEl = document.getElementById('quip');
+    ipcRenderer.on('splash-status', (_e, data) => {
+      if (data.text) statusEl.textContent = data.text;
+      if (data.quip) quipEl.textContent = data.quip;
+      if (data.done) {
+        statusEl.textContent = data.text || '好了好了，醒了醒了';
+        statusEl.classList.add('done');
+        fillEl.classList.add('done');
+        quipEl.textContent = '「醒了醒了，我去干活了」';
+      }
+    });
+  </script>
+</body>
+</html>

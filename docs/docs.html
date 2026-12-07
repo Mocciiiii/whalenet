@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>文档 · 鲸网 WhaleNet</title>
+<meta name="description" content="鲸网文档：快速开始、本地 API、模型说明、隐私与安全。" />
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" /><span>鲸网<small>WHALENET · LOCAL AI</small></span></a>
+    <nav class="nav-links"><a href="index.html#product">产品</a><a href="index.html#capabilities">能力</a><a href="index.html#models">模型</a><a class="active" href="docs.html">文档</a><a href="download.html">下载</a></nav>
+    <div class="nav-actions"><button class="icon-btn" id="theme-toggle" title="切换深浅色">☀</button><a class="btn primary small" href="download.html">下载</a></div>
+  </div>
+</header>
+
+<main>
+  <div class="container docs-layout">
+    <aside class="docs-side">
+      <div class="eyebrow" style="margin-bottom:14px">DOCS</div>
+      <a href="#start">快速开始</a>
+      <a href="#api">本地 API</a>
+      <a href="#chat">对话与识图</a>
+      <a href="#image">生图</a>
+      <a href="#models">模型与切换</a>
+      <a href="#safety">隐私与安全</a>
+      <a href="#faq">FAQ</a>
+    </aside>
+    <article class="docs-main">
+      <div class="eyebrow">GET STARTED</div>
+      <h1 style="font-size:46px">文档</h1>
+      <p class="muted" style="margin-top:12px">鲸网所有推理都在本机完成。下面说明怎么启动、怎么调用、以及模型怎么选。</p>
+
+      <h2 id="start">快速开始</h2>
+      <p>Windows 用户直接下载桌面版，双击桌面快捷方式即可。应用会自动拉起本地服务并打开工作台窗口。第一次加载模型时，顶部状态灯会先变橙，变绿后即可使用。</p>
+      <div class="note">命令行方式：<code>python local_ai_workbench/server.py</code>，然后浏览器打开 <code>http://127.0.0.1:8765</code>。</div>
+      <pre># 推荐目录结构
+whalenet/
+├─ local_ai_workbench/      # 工作台、API、桌面版
+├─ local_vision_model/      # 对话与识图模型、llama.cpp
+└─ local_image_cpu/         # CPU 生图模型与 sd.cpp</pre>
+
+      <h2 id="api">本地 API</h2>
+      <p>工作台通过 <code>server.py</code> 代理到本机模型服务。所有地址都是回环地址，不需要 API Key。</p>
+      <div class="card-head-row" style="margin-top:18px"><h3>状态</h3><button class="btn small" data-copy='curl http://127.0.0.1:8765/api/status'>复制</button></div>
+      <pre>GET http://127.0.0.1:8765/api/status
+
+{
+  "text_ready": true,
+  "vision_ready": false,
+  "vision_large_ready": false,
+  "comfy_ready": false,
+  "sdcpp_ready": true,
+  "text_model": "Qwen3-1.7B-Q8_0.gguf"
+}</pre>
+      <div class="card-head-row" style="margin-top:18px"><h3>对话 / 识图</h3><button class="btn small" data-copy='curl -X POST http://127.0.0.1:8765/api/chat -H "Content-Type: application/json" -d "{\"backend\":\"vision_large\",\"messages\":[{\"role\":\"user\",\"content\":\"你好\"}]}"'>复制</button></div>
+      <pre>POST http://127.0.0.1:8765/api/chat
+{
+  "backend": "vision_large",   // text | vision | vision_large
+  "messages": [
+    {"role": "user", "content": "描述这张图"}
+  ],
+  "temperature": 0.2,
+  "max_tokens": 512
+}</pre>
+      <div class="card-head-row" style="margin-top:18px"><h3>生图</h3><button class="btn small" data-copy='curl -X POST http://127.0.0.1:8765/api/generate -H "Content-Type: application/json" -d "{\"backend\":\"sdcpp\",\"prompt\":\"a red apple\",\"steps\":3,\"width\":512,\"height\":512}"'>复制</button></div>
+      <pre>POST http://127.0.0.1:8765/api/generate
+{
+  "backend": "sdcpp",          // sdcpp | comfy
+  "prompt": "a red apple on a table",
+  "negative": "low quality, blurry",
+  "steps": 3,
+  "width": 512,
+  "height": 512,
+  "seed": -1
+}</pre>
+
+      <h2 id="chat">对话与识图</h2>
+      <p><b>推荐用法：</b>设置一个会话里只用一种识图模型，这样图片和后续追问能保持上下文。默认是 Qwen3-VL-4B；如果你的机器较慢，可以到设置里切回 MiniCPM-V 4.6。</p>
+      <ul>
+        <li>Enter 发送，Shift + Enter 换行</li>
+        <li>图片可以点附件按钮，也可以直接拖进对话窗口</li>
+        <li>回答前会显示「思考中」状态，不会空白等待</li>
+        <li>历史记录支持搜索、继续、收藏、删除</li>
+      </ul>
+
+      <h2 id="image">生图</h2>
+      <p>默认后端是 CPU 轻量生图：<code>sd.cpp + Z-Image-Turbo Q4_0</code>。512×512 / 3 步在 8 物理核心机器上约 2–3 分钟。生成结果保存在 <code>local_ai_workbench/generations/</code>。</p>
+      <pre>{
+  "backend": "sdcpp",
+  "prompt": "a red apple on a wooden table, photorealistic",
+  "negative": "low quality, watermark",
+  "steps": 3,
+  "width": 512,
+  "height": 512
+}</pre>
+      <div class="note">CPU 生图不能可靠渲染文字；需要带字海报请使用支持文字渲染的模型与 ComfyUI 后端。</div>
+
+      <h2 id="models">模型与切换</h2>
+      <table style="min-width:640px">
+        <thead><tr><th>用途</th><th>模型</th><th>切换位置</th></tr></thead>
+        <tbody>
+          <tr><td>文本</td><td>Qwen3-1.7B / 4B</td><td>设置 → 文本模型 → 修改 text_model.json → 重启</td></tr>
+          <tr><td>识图</td><td>Qwen3-VL-4B / MiniCPM-V</td><td>设置 → 识图模型</td></tr>
+          <tr><td>生图</td><td>sdcpp / ComfyUI</td><td>设置 → 生图后端</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:16px">所有模型都是官方权重或官方量化版本。Qwen 系列与 Z-Image 为 Apache-2.0；组件许可请按各模型卡核对。</p>
+
+      <h2 id="safety">隐私与安全</h2>
+      <p>鲸网只监听 <code>127.0.0.1</code>：工作台 8765、文本 8081、识图 8080、Qwen3-VL 8082、ComfyUI 8188。前端禁止访问非本地地址。</p>
+      <p>模型保留原生安全对齐。不提供关闭安全审查的开关，不加载 abliterated / uncensored 权重。应用层的额外关键词拦截可以在误伤时调整，但不影响模型自身安全策略。</p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <div class="faq-item"><button class="faq-q"><span>第一次打开很慢？</span><span>+</span></button><div class="faq-a hidden">正常。模型权重需要加载到内存，首次几十秒。识图/生图模型按需加载。</div></div>
+        <div class="faq-item"><button class="faq-q"><span>能联网查资料吗？</span><span>+</span></button><div class="faq-a hidden">默认不需要；如果要查资料，可在左侧「云端 API」页填自己的密钥接入云端模型，不填就完全离线。</div></div>
+        <div class="faq-item"><button class="faq-q"><span>历史记录存在哪里？</span><span>+</span></button><div class="faq-a hidden"><code>local_ai_workbench/history.json</code>，图片在 <code>local_ai_workbench/generations/</code>。</div></div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="footer"><div class="container footer-bottom"><span>© 2026 WhaleNet · 鲸网</span><a href="index.html">返回首页</a></div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
